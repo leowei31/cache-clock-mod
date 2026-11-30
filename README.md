@@ -53,11 +53,51 @@ So it has guards:
 
 ## Install
 
+You need a recent Claude Code.
+This version was tested on 2.1.330 and 2.1.332.
+Check yours with `claude --version`.
+
+From a shell:
+
+```
+claude plugin install cache-clock --marketplace leowei31/cache-clock-mod
+```
+
+Or at the prompt of a terminal session:
+
 ```
 /plugin install cache-clock --marketplace leowei31/cache-clock-mod
 ```
 
+Or in the desktop app, click + next to the prompt box, then Plugins, then Add marketplace with `leowei31/cache-clock-mod`, then Add plugin.
+
 Then start a new session.
+The terminal and the desktop app share installed mods, so you install once per computer.
+
+The install may say that four options are not set.
+That is fine, because each one has a default.
+
+An old Claude Code has no `claude plugin` command and reads those words as a prompt.
+If that happens, update Claude Code first.
+For an npm install, run `npm install -g @anthropic-ai/claude-code@latest`.
+
+## Update
+
+From a shell, run both commands:
+
+```
+claude plugin marketplace update cache-clock-mod
+claude plugin update cache-clock@cache-clock-mod
+```
+
+Then start a new session.
+
+The first command fetches the latest list of versions.
+Without it, the second can say you are up to date when you are not.
+Run them in a shell even if you use the desktop app.
+
+`claude plugin list` shows the version you have.
+`claude plugin uninstall cache-clock@cache-clock-mod` removes the mod.
 
 ## Settings
 
@@ -72,9 +112,19 @@ Then start a new session.
 
 - The countdown is an estimate from the last request that touched the cache, not a reading from the server.
 - A different model or a `/clear` starts a new cache, and the countdown restarts with the next request.
-- It needs a Claude Code build that supports mods.
 
 ## Development
 
-Run `claude plugin test ./cache-clock` to run the tests.
-Run `claude plugin validate ./cache-clock` to validate the manifest.
+Run these from the top folder of the repository:
+
+- Run `claude --plugin-dir ./cache-clock` to try your working copy in a session.
+- Run `claude plugin test ./cache-clock` to run the tests.
+- Run `claude plugin validate ./cache-clock` to validate the manifest and the hooks module.
+
+Raise `version` in `cache-clock/.claude-plugin/plugin.json` with every change to the mod.
+Claude Code compares versions, so people who already have that version do not get the change.
+
+## License
+
+MIT.
+See [LICENSE](LICENSE).
