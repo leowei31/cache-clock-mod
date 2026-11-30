@@ -1,7 +1,9 @@
 {
   "name": "cache-clock",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shows how long the prompt cache stays warm as a countdown above the prompt, with an optional keep-warm mode.",
+  "author": { "name": "Leo Wei" },
+  "license": "MIT",
   "types": "./types/index.d.ts",
   "userConfig": {
     "ttl": {
